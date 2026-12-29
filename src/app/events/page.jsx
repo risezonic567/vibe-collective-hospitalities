@@ -27,7 +27,7 @@ export default function EventsPage() {
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-serif font-normal text-[#1d3347] mt-3">
               Explore Our Portfolio
             </h2>
-            <p className="text-sm sm:text-base text-[#536474] font-light mt-4">
+            <p className="font-serif text-sm sm:text-base text-[#536474] font-light mt-4">
               Select a category to view past commissions, staging concepts, and guest capacities.
             </p>
           </div>
@@ -44,7 +44,7 @@ export default function EventsPage() {
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-serif font-normal text-[#1d3347] mt-3">
               What We Handle
             </h2>
-            <p className="text-sm sm:text-base text-[#536474] font-light mt-4">
+            <p className="font-serif text-sm sm:text-base text-[#536474] font-light mt-4">
               Our multidisciplinary production house takes total ownership of all technical, creative, and operational deliverables.
             </p>
           </div>
@@ -56,7 +56,7 @@ export default function EventsPage() {
                     <CheckCircle2 className="w-4 h-4"/>
                   </div>
                   <div>
-                    <h3 className="text-lg font-serif font-medium text-[#1d3347] mb-2">
+                    <h3 className="text-lg font-sans font-medium text-[#1d3347] mb-2">
                       {item.title}
                     </h3>
                     <p className="text-xs sm:text-sm text-[#4a5a6a] font-light leading-relaxed">
@@ -77,7 +77,7 @@ export default function EventsPage() {
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-serif font-normal text-[#1d3347] mt-3">
               Our Event Delivery Process
             </h2>
-            <p className="text-sm sm:text-base text-[#536474] font-light mt-4">
+            <p className="font-serif text-sm sm:text-base text-[#536474] font-light mt-4">
               A structured lifecycle guaranteeing military precision wrapped in exquisite sensory beauty.
             </p>
           </div>
@@ -85,10 +85,10 @@ export default function EventsPage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
             {eventProcess.map((step) => (<div key={step.step} className="bg-[#ffffff] border border-[#e8dfd0] p-8 rounded-[2px] flex flex-col justify-between hover:border-[#b8975a] transition-colors">
                 <div>
-                  <span className="font-serif text-3xl font-light text-[#b8975a] block mb-3">
+                  <span className="font-sans text-3xl font-light text-[#b8975a] block mb-3">
                     {step.step}
                   </span>
-                  <h3 className="text-xl font-serif font-medium text-[#1d3347] mb-3">
+                  <h3 className="text-xl font-sans font-medium text-[#1d3347] mb-3">
                     {step.name}
                   </h3>
                   <p className="text-xs sm:text-sm text-[#4a5a6a] font-light leading-relaxed">
@@ -109,7 +109,7 @@ export default function EventsPage() {
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-serif font-normal text-[#f7f3ec] mb-6">
             Commission a Signature Event
           </h2>
-          <p className="text-base text-[#e8dfd0] font-light max-w-xl mx-auto mb-8 leading-relaxed">
+          <p className="font-serif text-base text-[#e8dfd0] font-light max-w-xl mx-auto mb-8 leading-relaxed">
             From discreet family milestones to global corporate leadership retreats, let our master directors bring your vision into sharp reality.
           </p>
           <Button href="/contact" variant="gold" size="lg" icon={<ArrowRight className="w-4 h-4"/>}>

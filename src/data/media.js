@@ -46,7 +46,7 @@ export const media = {
         ],
     },
     about: {
-        hero: "/Image/banner/About Us Banner.jpg.jpeg", // Refined private pavilion
+        hero: "/Image/banner/About Us Banner.jpg.jpeg", 
         story: "https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=1200&q=80", // Iconic resort detail
         craftsmanship: "https://images.unsplash.com/photo-1529636798458-92182e662485?auto=format&fit=crop&w=1200&q=80", // Floral artistry
         team: [

@@ -42,6 +42,7 @@ export const destinationsData = [
             },
         ],
     },
+    
     {
         slug: "jaipur-pink-city",
         title: "Jaipur Pink City",
@@ -81,6 +82,7 @@ export const destinationsData = [
             },
         ],
     },
+
     {
         slug: "south-goa-coast",
         title: "South Goa Coast",
@@ -120,6 +122,7 @@ export const destinationsData = [
             },
         ],
     },
+
     {
         slug: "tuscany-lake-como",
         title: "Tuscany & Lake Como",
@@ -159,6 +162,7 @@ export const destinationsData = [
             },
         ],
     },
+
     {
         slug: "bengaluru-hills",
         title: "Bengaluru Hills & Estates",
@@ -198,6 +202,7 @@ export const destinationsData = [
             },
         ],
     },
+
     {
         slug: "swiss-alps-retreat",
         title: "Swiss Alps & St. Moritz",

@@ -16,7 +16,7 @@ export function DetailPrevNext({ prev, next, basePath, collectionLabel, }) {
                 <ArrowLeft className="w-3.5 h-3.5 group-hover:-translate-x-1 transition-transform"/>
                 Previous {collectionLabel}
               </span>
-              <span className="font-serif text-lg sm:text-xl font-medium text-[#1d3347] group-hover:text-[#b8975a] transition-colors line-clamp-1">
+              <span className="font-sans text-lg sm:text-xl font-medium text-[#1d3347] group-hover:text-[#b8975a] transition-colors line-clamp-1">
                 {prev.title}
               </span>
             </Link>) : (<div className="hidden sm:block h-full"/>)}
@@ -29,7 +29,7 @@ export function DetailPrevNext({ prev, next, basePath, collectionLabel, }) {
                 Next {collectionLabel}
                 <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform"/>
               </span>
-              <span className="font-serif text-lg sm:text-xl font-medium text-[#1d3347] group-hover:text-[#b8975a] transition-colors line-clamp-1">
+              <span className="font-sans text-lg sm:text-xl font-medium text-[#1d3347] group-hover:text-[#b8975a] transition-colors line-clamp-1">
                 {next.title}
               </span>
             </Link>) : (<div className="hidden sm:block h-full"/>)}
@@ -62,7 +62,7 @@ export function DetailRelatedSection({ items, basePath, title = "Curated Continu
 
               <div className="p-6 flex-1 flex flex-col justify-between">
                 <div>
-                  <h3 className="font-serif text-xl font-medium text-[#1d3347] mb-2 group-hover:text-[#b8975a] transition-colors leading-snug">
+                  <h3 className="font-sans text-xl font-medium text-[#1d3347] mb-2 group-hover:text-[#b8975a] transition-colors leading-snug">
                     {item.title}
                   </h3>
                   <p className="text-xs sm:text-sm text-[#4a5a6a] font-light leading-relaxed line-clamp-2">
@@ -90,7 +90,7 @@ export function DetailCTA({ title = "Orchestrate Your Vision", description = "Co
         <h2 className="text-3xl sm:text-4xl md:text-5xl font-serif font-normal text-[#f7f3ec] mb-6">
           {title}
         </h2>
-        <p className="text-base text-[#e8dfd0] font-light max-w-xl mx-auto mb-8 leading-relaxed">
+        <p className="font-serif text-base text-[#e8dfd0] font-light max-w-xl mx-auto mb-8 leading-relaxed">
           {description}
         </p>
         <Link href={contactHref} className="inline-flex items-center justify-center px-8 py-4 bg-[#b8975a] text-[#14202b] text-xs font-sans uppercase tracking-[0.2em] font-medium hover:bg-[#cca96a] transition-all rounded-[2px] group">

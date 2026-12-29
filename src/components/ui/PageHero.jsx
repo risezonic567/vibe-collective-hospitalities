@@ -15,7 +15,7 @@ export function PageHero({ eyebrow, title, description, image, alt, }) {
           <Eyebrow light>{eyebrow}</Eyebrow>
         </div>
 
-        <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-serif font-normal leading-[1.08] tracking-tight text-[#f7f3ec] mb-6 drop-shadow-sm">
+        <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-sans font-normal leading-[1.08] tracking-tight text-[#f7f3ec] mb-6 drop-shadow-sm">
           {title}
         </h1>
 

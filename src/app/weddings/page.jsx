@@ -41,7 +41,7 @@ export default function WeddingsPage() {
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-serif font-normal text-[#1d3347] mb-6">
             {weddingData.philosophy.headline}
           </h2>
-          <p className="text-base sm:text-lg text-[#4a5a6a] font-light leading-relaxed max-w-2xl mx-auto">
+          <p className="font-serif text-base sm:text-lg text-[#4a5a6a] font-light leading-relaxed max-w-2xl mx-auto">
             {weddingData.philosophy.body}
           </p>
           <div className="w-20 h-[1px] bg-[#b8975a] mx-auto mt-10 opacity-70" aria-hidden="true"/>
@@ -56,7 +56,7 @@ export default function WeddingsPage() {
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-serif font-normal text-[#1d3347] mt-3">
               Couture Wedding Chapters
             </h2>
-            <p className="text-sm sm:text-base text-[#536474] font-light mt-4">
+            <p className="font-serif text-sm sm:text-base text-[#536474] font-light mt-4">
               Explore bespoke commissions staged across royal lake palaces, sandstone forts, and Mediterranean estates.
             </p>
           </div>
@@ -74,7 +74,7 @@ export default function WeddingsPage() {
 
                 <div className="p-6 flex-1 flex flex-col justify-between">
                   <div>
-                    <h3 className="font-serif text-2xl font-medium text-[#1d3347] mb-2 group-hover:text-[#b8975a] transition-colors leading-snug">
+                    <h3 className="font-sans text-2xl font-medium text-[#1d3347] mb-2 group-hover:text-[#b8975a] transition-colors leading-snug">
                       {item.title}
                     </h3>
                     <p className="text-sm text-[#4a5a6a] font-light leading-relaxed mb-4">
@@ -100,7 +100,7 @@ export default function WeddingsPage() {
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-serif font-normal text-[#1d3347] mt-3">
               Our Curated Wedding Services
             </h2>
-            <p className="text-sm sm:text-base text-[#536474] font-light mt-4">
+            <p className="font-serif text-sm sm:text-base text-[#536474] font-light mt-4">
               From the initial scouting of unlisted private estates to the morning-after farewell champagne brunch.
             </p>
           </div>
@@ -110,7 +110,7 @@ export default function WeddingsPage() {
                 <div className="w-12 h-12 rounded-full bg-[#1d3347] text-[#cca96a] flex items-center justify-center mb-6">
                   {serviceIcons[service.icon] || <Sparkles className="w-6 h-6"/>}
                 </div>
-                <h3 className="text-xl font-serif font-medium text-[#1d3347] mb-3">
+                <h3 className="text-xl font-sans font-medium text-[#1d3347] mb-3">
                   {service.title}
                 </h3>
                 <p className="text-sm text-[#4a5a6a] font-light leading-relaxed">
@@ -121,7 +121,7 @@ export default function WeddingsPage() {
         </Container>
       </Section>
 
-      {/* 5. Destination Highlights - Every card links to /destinations/[slug] */}
+      {/* 5. Destination Highlights - Every card links to /holiday-destinations/[slug] */}
       <Section variant="sand" className="border-b border-[#cfc2ad]">
         <Container>
           <div className="text-center max-w-2xl mx-auto mb-14">
@@ -129,13 +129,13 @@ export default function WeddingsPage() {
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-serif font-normal text-[#1d3347] mt-3">
               Iconic Wedding Destinations
             </h2>
-            <p className="text-sm sm:text-base text-[#536474] font-light mt-4">
+            <p className="font-serif text-sm sm:text-base text-[#536474] font-light mt-4">
               Privileged partnerships across the most revered heritage properties in Rajasthan, coastal sanctuaries, and Mediterranean villas.
             </p>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {destinations.map((dest) => (<Link key={dest.slug} href={`/destinations/${dest.slug}`} className="group bg-[#ffffff] border border-[#e8dfd0] rounded-[2px] overflow-hidden flex flex-col hover:border-[#b8975a] hover:shadow-lg transition-all duration-300 focus-visible:outline-2 focus-visible:outline-[#b8975a]">
+            {destinations.map((dest) => (<Link key={dest.slug} href={`/holiday-destinations/${dest.slug}`} className="group bg-[#ffffff] border border-[#e8dfd0] rounded-[2px] overflow-hidden flex flex-col hover:border-[#b8975a] hover:shadow-lg transition-all duration-300 focus-visible:outline-2 focus-visible:outline-[#b8975a]">
                 <div className="relative aspect-[16/10] overflow-hidden bg-[#e8dfd0]">
                   <Image src={dest.coverImage.src} alt={dest.coverImage.alt} fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" className="object-cover hover-zoom-img"/>
                   <div className="absolute top-3 left-3">
@@ -146,7 +146,7 @@ export default function WeddingsPage() {
                 </div>
                 <div className="p-6 flex-1 flex flex-col justify-between">
                   <div>
-                    <h3 className="text-xl font-serif font-medium text-[#1d3347] mb-1 group-hover:text-[#b8975a] transition-colors">
+                    <h3 className="text-xl font-sans font-medium text-[#1d3347] mb-1 group-hover:text-[#b8975a] transition-colors">
                       {dest.title}
                     </h3>
                     <p className="text-xs italic text-[#536474] mb-3">
@@ -165,7 +165,7 @@ export default function WeddingsPage() {
           </div>
 
           <div className="text-center mt-12">
-            <Link href="/destinations" className="inline-flex items-center gap-2 px-8 py-3.5 border border-[#1d3347] text-xs font-sans uppercase tracking-[0.2em] font-medium text-[#1d3347] hover:bg-[#1d3347] hover:text-[#f7f3ec] transition-all rounded-[2px]">
+            <Link href="/holiday-destinations" className="inline-flex items-center gap-2 px-8 py-3.5 border border-[#1d3347] text-xs font-sans uppercase tracking-[0.2em] font-medium text-[#1d3347] hover:bg-[#1d3347] hover:text-[#f7f3ec] transition-all rounded-[2px]">
               <span>Explore All Destinations</span>
               <ArrowRight className="w-4 h-4"/>
             </Link>
@@ -181,7 +181,7 @@ export default function WeddingsPage() {
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-serif font-normal text-[#1d3347] mt-3">
               Signature Wedding Frameworks
             </h2>
-            <p className="text-sm sm:text-base text-[#536474] font-light mt-4">
+            <p className="font-serif text-sm sm:text-base text-[#536474] font-light mt-4">
               Each commission is entirely bespoke; these tiers illustrate our scope and depth of engagement.
             </p>
           </div>
@@ -195,7 +195,7 @@ export default function WeddingsPage() {
                   </div>)}
 
                 <div>
-                  <h3 className="text-2xl font-serif font-medium text-[#1d3347] mb-2">
+                  <h3 className="text-2xl font-sans font-medium text-[#1d3347] mb-2">
                     {pkg.name}
                   </h3>
                   <p className="text-xs text-[#536474] font-light mb-4">
@@ -206,7 +206,7 @@ export default function WeddingsPage() {
                     <span className="text-xs uppercase tracking-[0.2em] font-sans text-[#b8975a] block mb-1">
                       Directorship Scope
                     </span>
-                    <span className="text-2xl font-serif text-[#1d3347]">
+                    <span className="text-2xl font-sans text-[#1d3347]">
                       {pkg.pricing}
                     </span>
                     <span className="text-xs text-[#536474] block mt-1">
@@ -256,7 +256,7 @@ export default function WeddingsPage() {
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-serif font-normal text-[#1d3347] mt-3">
               Frequently Addressed Curiosities
             </h2>
-            <p className="text-sm sm:text-base text-[#536474] font-light mt-4">
+            <p className="font-serif text-sm sm:text-base text-[#536474] font-light mt-4">
               Answers to help you understand our engagement process, transparency, and operational rigor.
             </p>
           </div>
@@ -274,7 +274,7 @@ export default function WeddingsPage() {
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-serif font-normal text-[#f7f3ec] mb-6">
             Begin Orchestrating Your Legacy
           </h2>
-          <p className="text-base text-[#e8dfd0] font-light max-w-xl mx-auto mb-8 leading-relaxed">
+          <p className="font-serif text-base text-[#e8dfd0] font-light max-w-xl mx-auto mb-8 leading-relaxed">
             Reserve a confidential consultation with our Founder and Lead Wedding Director to explore dates, venues, and creative possibilities.
           </p>
           <Button href="/contact?type=Wedding&ref=general-wedding-enquiry" variant="gold" size="lg" icon={<ArrowRight className="w-4 h-4"/>}>

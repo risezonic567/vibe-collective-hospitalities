@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-@theme {
+@theme inline {
   --color-navy: #1d3347;
   --color-navy-dark: #12212e;
   --color-navy-light: #2c4a63;
@@ -19,8 +19,15 @@
   --color-gold-light: #cca96a;
   --color-gold-dark: #96773e;
 
-  --font-serif: var(--font-cormorant), Georgia, "Times New Roman", serif;
-  --font-sans: var(--font-jost), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-serif: "Times New Roman", Times, serif;
+  --font-sans: "Segoe UI", var(--font-open-sans), system-ui, sans-serif;
+
+  --animate-balloon-sway: balloon-sway 4s ease-in-out infinite;
+
+  @keyframes balloon-sway {
+    0%, 100% { transform: rotate(-3deg); }
+    50% { transform: rotate(3deg); }
+  }
 }
 
 :root {
@@ -48,7 +55,6 @@ body {
   flex-direction: column;
   background-color: #f7f3ec;
   color: #14202b;
-  font-family: var(--font-jost), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   overflow-x: hidden;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -271,22 +277,6 @@ body {
   to { opacity: 1; transform: translate3d(0, 0, 0); }
 }
 
-.vine-scroll-layer {
-  position: fixed;
-  top: 0;
-  left: 0;
-  z-index: 1;
-  width: 100%;
-  overflow: visible;
-  pointer-events: none;
-  will-change: transform;
-}
-
-.vine-scroll-svg {
-  display: block;
-  overflow: visible;
-}
-
 .journey-vine-layer {
   position: absolute;
   z-index: 0;
@@ -442,10 +432,6 @@ main button:hover {
   .nav-inner,
   .nav-link-underline {
     transition: none !important;
-  }
-
-  .vine-scroll-layer {
-    will-change: auto;
   }
 
   .vine-core,

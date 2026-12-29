@@ -10,7 +10,7 @@ export default function sitemap() {
         "/events",
         "/weddings",
         "/contact",
-        "/destinations",
+        "/holiday-destinations",
     ].map((route) => ({
         url: `${site.url}${route}`,
         lastModified: now,
@@ -37,7 +37,7 @@ export default function sitemap() {
         priority: 0.85,
     }));
     const destinationRoutes = getDestinationSlugs().map((slug) => ({
-        url: `${site.url}/destinations/${slug}`,
+        url: `${site.url}/holiday-destinations/${slug}`,
         lastModified: now,
         changeFrequency: "weekly",
         priority: 0.8,

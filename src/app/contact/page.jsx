@@ -31,7 +31,7 @@ export default function ContactPage() {
                 <h2 className="text-3xl sm:text-4xl font-serif font-normal text-[#1d3347] mt-3 mb-4">
                   The Concierge Desk
                 </h2>
-                <p className="text-base text-[#4a5a6a] font-light leading-relaxed">
+                <p className="font-serif text-base text-[#4a5a6a] font-light leading-relaxed">
                   Every inquiry is handled with the utmost discretion and assigned to a senior partner who will personally guide your celebration from inception to farewell.
                 </p>
               </div>
@@ -111,7 +111,7 @@ export default function ContactPage() {
                   <div className="w-12 h-12 rounded-full bg-[#1d3347] text-[#cca96a] flex items-center justify-center mb-3 shadow-md">
                     <MapPin className="w-6 h-6 animate-pulse"/>
                   </div>
-                  <h3 className="text-base font-serif font-medium text-[#1d3347]">
+                  <h3 className="text-base font-sans font-medium text-[#1d3347]">
                     Bengaluru Headquarters & Atelier
                   </h3>
                   <p className="text-xs text-[#536474] font-light mt-1">
@@ -156,12 +156,12 @@ export default function ContactPage() {
                 <h2 className="text-2xl sm:text-3xl font-serif font-medium text-[#1d3347] mt-2 mb-2">
                   Share Your Celebration Vision
                 </h2>
-                <p className="text-xs sm:text-sm text-[#536474] font-light">
+                <p className="font-serif text-xs sm:text-sm text-[#536474] font-light">
                   Fields marked with an asterisk (<span className="text-[#b8975a]">*</span>) are essential for our directors to prepare a tailored response.
                 </p>
               </div>
 
-              <React.Suspense fallback={<div className="p-12 text-center text-[#536474] font-serif italic">
+              <React.Suspense fallback={<div className="p-12 text-center text-[#536474] font-sans italic">
                     Preparing bespoke enquiry form...
                   </div>}>
                 <ContactForm />

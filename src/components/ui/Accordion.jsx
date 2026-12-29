@@ -42,7 +42,7 @@ export function Accordion({ items, className = "" }) {
             return (<div key={item.id} className="py-2">
             <h3>
               <button type="button" id={headerId} data-accordion-btn aria-expanded={isOpen} aria-controls={panelId} onClick={() => toggle(item.id)} onKeyDown={(e) => handleKeyDown(e, index)} className="w-full py-5 text-left flex items-center justify-between gap-4 text-[#14202b] hover:text-[#b8975a] transition-colors focus-visible:outline-2 focus-visible:outline-[#b8975a] group cursor-pointer">
-                <span className="text-lg md:text-xl font-serif font-medium tracking-wide">
+                <span className="text-lg md:text-xl font-sans font-medium tracking-wide">
                   {item.question}
                 </span>
                 <span className={`shrink-0 w-8 h-8 rounded-full border border-[#e8dfd0] flex items-center justify-center transition-transform duration-300 group-hover:border-[#b8975a] ${isOpen ? "rotate-180 bg-[#1d3347] text-[#f7f3ec] border-[#1d3347]" : "text-[#1d3347]"}`} aria-hidden="true">

@@ -4,189 +4,153 @@ import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { Menu, X } from "lucide-react";
+import { ChevronDown, Menu, X } from "lucide-react";
 import { site } from "@/config/site";
 import { useScrolled } from "@/components/ui/useScrolled";
+import { sans, serif } from "@/components/home/shared";
+import { holidays, getDestination } from "@/data/travelData";
+
+const links = [
+  { label: "About", href: "/about" },
+  { label: "Holidays", href: "/holidays", dropdown: true },
+  { label: "Services", href: "/services" },
+  { label: "Weddings", href: "/weddings" },
+  { label: "Events", href: "/events" },
+  { label: "Contact", href: "/contact" },
+];
+
+function CityLinks({ place, onSelect }) {
+  const data = getDestination(place.slug);
+  const cityHref = `/holiday-destinations/${place.slug}`;
+  const groups = [
+    ["Packages", data.packages.map((p) => ({ name: p.title, href: `/packages/${p.slug}` }))],
+    ["Hotels", data.hotels.map((h) => ({ name: h.name, href: `/hotels/${h.slug}` }))],
+  ];
+
+  return (
+    <div className="space-y-4">
+      {groups.map(([title, items]) => items.length > 0 && (
+        <div key={title}>
+          <p className="mb-1 text-xs uppercase tracking-[2px] text-[#7a5d28]">{title}</p>
+          {items.map((item) => (
+            <Link key={item.href} href={item.href} onClick={onSelect} className="block py-1.5 text-sm text-[#1e3246] hover:text-[#7a5d28]">{item.name}</Link>
+          ))}
+        </div>
+      ))}
+      <Link href={cityHref} onClick={onSelect} className="inline-block text-sm font-medium text-[#7a5d28]">Explore {place.city} →</Link>
+    </div>
+  );
+}
 
 export function Navbar() {
   const pathname = usePathname();
   const isScrolled = useScrolled(40);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [dropOpen, setDropOpen] = useState(false);
+  const [city, setCity] = useState(holidays[0]);
   const overlayRef = useRef(null);
-  const closeBtnRef = useRef(null);
   const menuBtnRef = useRef(null);
-  const previousOverflowRef = useRef("");
-  const wasMenuOpenRef = useRef(false);
 
-  const checkActive = (href) => href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
-  const mainLinks = site.nav.filter((item) => item.href !== "/contact");
-  const contactItem = site.nav.find((item) => item.href === "/contact");
+  const close = () => { setMenuOpen(false); setDropOpen(false); };
+
+  useEffect(close, [pathname]);
 
   useEffect(() => {
-    if (!mobileMenuOpen) return undefined;
+    if (!menuOpen) return undefined;
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    overlayRef.current?.querySelector("button")?.focus();
 
-    previousOverflowRef.current = document.body.style.overflow;
-    document.body.style.overflow = "hidden"
-    closeBtnRef.current?.focus()
-
-    const handleKeyDown = (event) => {
-      if (event.key === "Escape") {
-        setMobileMenuOpen(false);
-      } else if (event.key === "Tab" && overlayRef.current) {
-        const focusable = overlayRef.current.querySelectorAll("a[href], button:not([disabled])");
-        if (!focusable.length) return;
-        const first = focusable[0];
-        const last = focusable[focusable.length - 1];
-        if (event.shiftKey && document.activeElement === first) {
-          event.preventDefault();
-          last.focus();
-        } else if (!event.shiftKey && document.activeElement === last) {
-          event.preventDefault();
-          first.focus();
-        }
-      }
+    const onKey = (e) => {
+      if (e.key === "Escape") setMenuOpen(false);
+      if (e.key !== "Tab" || !overlayRef.current) return;
+      const items = [...overlayRef.current.querySelectorAll("a[href], button, summary")].filter((el) => el.offsetParent);
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
     };
 
-    window.addEventListener("keydown", handleKeyDown);
+    window.addEventListener("keydown", onKey);
     return () => {
-      document.body.style.overflow = previousOverflowRef.current;
-      window.removeEventListener("keydown", handleKeyDown);
+      document.body.style.overflow = previous;
+      window.removeEventListener("keydown", onKey);
+      menuBtnRef.current?.focus();
     };
-  }, [mobileMenuOpen]);
+  }, [menuOpen]);
 
-  useEffect(() => {
-    setMobileMenuOpen(false);
-  }, [pathname]);
-
-  useEffect(() => {
-    if (wasMenuOpenRef.current && !mobileMenuOpen) menuBtnRef.current?.focus();
-    wasMenuOpenRef.current = mobileMenuOpen;
-  }, [mobileMenuOpen]);
+  const logo = <Image src="/logo/vibe-collectivenav-logo.png" alt="" width={1150} height={849} priority className="h-[72px] w-[100px] object-contain" />;
 
   return (
     <>
       <a href="#main-content" className="skip-link">Skip to main content</a>
 
-      <header className="fixed inset-x-0 top-0 z-[70] h-[92px] text-[#f7f3ec] pointer-events-none">
-        <div aria-hidden="true" className={`nav-backdrop ${isScrolled ? "nav-backdrop-compact" : ""}`} />
-        <div className={`nav-inner relative mx-auto flex h-full max-w-[1240px] items-center justify-between gap-4 px-5 sm:px-8 md:px-10 lg:px-12 ${isScrolled ? "nav-inner-compact" : ""}`}>
-          <Link
-            href="/"
-            className="pointer-events-auto group flex shrink-0 flex-col items-start select-none focus-visible:outline-2 focus-visible:outline-[#b8975a]"
-            aria-label="Vibe Collective Hospitality - Home"
-          >
-            <Image
-              src="/logo/vibe-collectivenav-logo.png"
-              alt=""
-              width={1150}
-              height={849}
-              priority
-              className="h-[80px] w-[108px] object-contain transition-opacity group-hover:opacity-85 sm:h-[88px] sm:w-[120px]"
-            />
-          </Link>
+      <header className={`${sans.className} fixed inset-x-0 top-0 z-[70] h-[80px] bg-[#1e3246] text-white ${isScrolled ? "shadow-lg" : ""}`}>
+        <div className="relative mx-auto flex h-full max-w-[1188px] items-center justify-between px-6">
+          <Link href="/" aria-label={`${site.name} - Home`}>{logo}</Link>
 
-          <nav aria-label="Main Navigation" className="pointer-events-auto ml-auto hidden items-center gap-8 lg:flex">
-            {mainLinks.map((item) => {
-              const active = checkActive(item.href);
-              return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  aria-current={active ? "page" : undefined}
-                  className="nav-desktop-link group relative whitespace-nowrap py-2 font-sans text-xs uppercase tracking-[0.18em] text-[#f7f3ec]/90 transition-colors hover:text-[#cca96a] xl:text-[13px]"
-                >
+          <nav aria-label="Main Navigation" className="hidden h-full items-center gap-7 text-md lg:flex">
+            {links.map((item) => item.dropdown ? (
+              <div key={item.label} className="flex h-full items-center"
+                onMouseEnter={() => setDropOpen(true)}
+                onMouseLeave={() => setDropOpen(false)}
+                onKeyDown={(e) => e.key === "Escape" && setDropOpen(false)}
+                onBlur={(e) => !e.currentTarget.contains(e.relatedTarget) && setDropOpen(false)}>
+                <Link href={item.href} onClick={close} onFocus={() => setDropOpen(true)} className="flex items-center gap-1 hover:text-[#d4b574]">
                   {item.label}
-                  <span className={`nav-link-underline ${active ? "nav-link-underline-active" : ""}`} />
+                  <ChevronDown className={`h-4 w-4 transition-transform ${dropOpen ? "rotate-180" : ""}`} />
                 </Link>
-              );
-            })}
-            {contactItem && (
-              <Link
-                href={contactItem.href}
-                aria-current={checkActive(contactItem.href) ? "page" : undefined}
-                className="pointer-events-auto whitespace-nowrap rounded-[2px] border border-[#b8975a] px-4 py-2.5 font-sans text-xs font-medium uppercase tracking-[0.17em] text-[#f7f3ec] transition-colors hover:bg-[#b8975a] hover:text-[#14202b] xl:px-5"
-              >
-                {contactItem.label}
-              </Link>
-            )}
+                {dropOpen && (
+                  <div className="absolute right-6 top-full flex w-[640px] border-t-2 border-[#c2a15f] bg-[#f8f3ec] text-[#1e3246] shadow-xl">
+                    <ul className="w-48 bg-[#ece3d6] py-3">
+                      {holidays.map((place) => (
+                        <li key={place.slug}>
+                          <button type="button" aria-pressed={city.slug === place.slug}
+                            onMouseEnter={() => setCity(place)} onFocus={() => setCity(place)} onClick={() => setCity(place)}
+                            className={`${sans.className} w-full px-6 py-2.5 text-left text-xl ${city.slug === place.slug ? "bg-[#f8f3ec] text-[#7a5d28]" : ""}`}>
+                            {place.city}
+                          </button>
+                        </li>
+                      ))}
+                    </ul>
+                    <div className="flex-1 p-6"><CityLinks place={city} onSelect={close} /></div>
+                  </div>
+                )}
+              </div>
+            ) : (
+              <Link key={item.label} href={item.href} className="hover:text-[#d4b574]">{item.label}</Link>
+            ))}
           </nav>
 
-          <button
-            ref={menuBtnRef}
-            type="button"
-            onClick={() => setMobileMenuOpen(true)}
-            aria-label="Open navigation menu"
-            aria-expanded={mobileMenuOpen}
-            aria-controls="mobile-navigation-menu"
-            className="pointer-events-auto ml-auto cursor-pointer p-2 text-[#f7f3ec] transition-colors hover:text-[#cca96a] focus-visible:outline-2 focus-visible:outline-[#b8975a] lg:hidden"
-          >
+          <button ref={menuBtnRef} type="button" onClick={() => setMenuOpen(true)} aria-label="Open navigation menu" aria-expanded={menuOpen} className="p-2 lg:hidden">
             <Menu className="h-6 w-6" />
           </button>
         </div>
       </header>
 
-      {mobileMenuOpen && (
-        <div
-          id="mobile-navigation-menu"
-          ref={overlayRef}
-          role="dialog"
-          aria-modal="true"
-          aria-label="Navigation Menu"
-          className="mobile-menu-panel fixed inset-0 z-[100] flex flex-col justify-between bg-[#1d3347] px-6 py-6 text-[#f7f3ec] sm:px-10 sm:py-9"
-        >
-          <div className="flex items-center justify-between border-b border-[#b8975a]/25 pb-5">
-            <Link href="/" onClick={() => setMobileMenuOpen(false)} className="flex" aria-label="Vibe Collective Hospitality - Home">
-              <Image
-                src="/logo/vibe-collectivenav-logo.png"
-                alt=""
-                width={1150}
-                height={849}
-                className="h-[80px] w-[108px] object-contain"
-              />
-            </Link>
-            <button
-              ref={closeBtnRef}
-              type="button"
-              onClick={() => setMobileMenuOpen(false)}
-              aria-label="Close navigation menu"
-              className="cursor-pointer rounded-full border border-[#b8975a]/50 p-2.5 text-[#f7f3ec] transition-colors hover:border-[#b8975a] hover:text-[#cca96a]"
-            >
-              <X className="h-6 w-6" />
-            </button>
+      {menuOpen && (
+        <div ref={overlayRef} role="dialog" aria-modal="true" aria-label="Navigation Menu" className={`${sans.className} fixed inset-0 z-[100] overflow-y-auto bg-[#1e3246] px-6 py-4 text-white lg:hidden`}>
+          <div className="flex items-center justify-between">
+            {logo}
+            <button type="button" onClick={close} aria-label="Close navigation menu" className="p-2"><X className="h-6 w-6" /></button>
           </div>
-
-          <nav aria-label="Mobile Navigation" className="my-auto flex flex-col items-center justify-center gap-4 py-8 text-center sm:gap-5">
-            {mainLinks.map((item, index) => {
-              const active = checkActive(item.href);
-              return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  aria-current={active ? "page" : undefined}
-                  onClick={() => setMobileMenuOpen(false)}
-                  className={`nav-mobile-link font-serif text-3xl tracking-wide transition-colors sm:text-4xl ${active ? "italic text-[#cca96a]" : "text-[#f7f3ec]/95 hover:text-[#cca96a]"}`}
-                  style={{ "--nav-link-delay": `${index * 110}ms` }}
-                >
-                  {item.label}
-                </Link>
-              );
-            })}
+          <nav aria-label="Mobile Navigation" className="mt-4 divide-y divide-white/15">
+            {links.map((item) => item.dropdown ? (
+              <details key={item.label} className="py-3">
+                <summary className="cursor-pointer text-lg">{item.label}</summary>
+                <Link href={item.href} onClick={close} className="mt-3 block text-[#d4b574]">All holidays →</Link>
+                {holidays.map((place) => (
+                  <details key={place.slug} className="mt-2 bg-[#f8f3ec] px-4 py-3 text-[#1e3246]">
+                    <summary className="cursor-pointer">{place.city}</summary>
+                    <div className="mt-3"><CityLinks place={place} onSelect={close} /></div>
+                  </details>
+                ))}
+              </details>
+            ) : (
+              <Link key={item.label} href={item.href} onClick={close} className="block py-3 text-lg">{item.label}</Link>
+            ))}
           </nav>
-
-          <div className="border-t border-[#b8975a]/25 pt-5 text-center">
-            {contactItem && (
-              <Link
-                href={contactItem.href}
-                aria-current={checkActive(contactItem.href) ? "page" : undefined}
-                onClick={() => setMobileMenuOpen(false)}
-                className="inline-flex min-w-48 items-center justify-center rounded-[2px] border border-[#b8975a] px-6 py-3 font-sans text-xs font-medium uppercase tracking-[0.2em] text-[#f7f3ec] transition-colors hover:bg-[#b8975a] hover:text-[#14202b]"
-              >
-                {contactItem.label}
-              </Link>
-            )}
-            <p className="mt-5 font-sans text-[10px] uppercase tracking-[0.24em] text-[#cca96a]">Concierge Direct</p>
-            <p className="mt-1 text-sm font-light text-[#e8dfd0]">{site.phone} &middot; {site.email}</p>
-          </div>
+          <p className="mt-6 text-sm text-[#d4b574]">{site.phone} · {site.email}</p>
         </div>
       )}
     </>

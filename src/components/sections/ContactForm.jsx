@@ -113,7 +113,7 @@ export function ContactForm() {
         <div className="w-14 h-14 rounded-full bg-[#1d3347] text-[#b8975a] flex items-center justify-center mx-auto mb-6">
           <CheckCircle2 className="w-8 h-8"/>
         </div>
-        <h3 className="text-2xl sm:text-3xl font-serif font-medium text-[#1d3347] mb-3">
+        <h3 className="text-2xl sm:text-3xl font-sans font-medium text-[#1d3347] mb-3">
           Enquiry Received with Discretion
         </h3>
         <p className="text-base text-[#4a5a6a] max-w-md mx-auto mb-8 font-light leading-relaxed">

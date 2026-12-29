@@ -156,7 +156,7 @@ export const eventsData = [
             "https://images.unsplash.com/photo-1507676184212-d03ab07a01bf?auto=format&fit=crop&w=1200&q=80",
         ],
     },
-    
+
     {
         id: "evt-5",
         slug: "himalayan-forest-wellness-sanctuary",

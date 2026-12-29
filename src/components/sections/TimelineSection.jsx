@@ -34,7 +34,7 @@ export function TimelineSection() {
                   <span className="inline-block text-xs font-sans tracking-[0.25em] uppercase text-[#b8975a] font-medium mb-2">
                     {item.year} Milestone
                   </span>
-                  <h3 className="text-2xl sm:text-3xl font-serif font-medium text-[#1d3347] group-hover:text-[#b8975a] transition-colors mb-4 flex items-center gap-2 md:inline-flex">
+                  <h3 className="text-2xl sm:text-3xl font-sans font-medium text-[#1d3347] group-hover:text-[#b8975a] transition-colors mb-4 flex items-center gap-2 md:inline-flex">
                     <span>{item.title}</span>
                     <ArrowUpRight className="w-4 h-4 opacity-0 group-hover:opacity-100 transition-opacity text-[#b8975a]"/>
                   </h3>

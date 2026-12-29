@@ -28,7 +28,7 @@ export default function AboutPage() {
               <Image src={media.about.story} alt="Architectural heritage resort detail" fill sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover hover-zoom-img"/>
               <div className="absolute inset-0 bg-gradient-to-t from-[#142433]/70 via-transparent to-transparent" aria-hidden="true"/>
               <div className="absolute bottom-6 left-6 right-6 p-4 bg-[#1d3347]/90 backdrop-blur-sm border border-[#b8975a]/30 text-[#f7f3ec] rounded-[2px]">
-                <p className="font-serif italic text-base sm:text-lg">
+                <p className="font-sans italic text-base sm:text-lg">
                   &ldquo;A celebration should feel like an heirloom: precious, authentic, and unmistakably yours.&rdquo;
                 </p>
                 <p className="text-[11px] font-sans uppercase tracking-[0.2em] text-[#cca96a] mt-2">
@@ -43,7 +43,7 @@ export default function AboutPage() {
               <h2 className="text-3xl sm:text-4xl md:text-5xl font-serif font-normal text-[#1d3347] leading-tight">
                 Born From a Passion for Timeless Atmosphere
               </h2>
-              <p className="text-base text-[#4a5a6a] font-light leading-relaxed">
+              <p className="font-serif text-base text-[#4a5a6a] font-light leading-relaxed">
                 Vibe Collective Hospitality was founded over a decade ago in response to a growing standardization in luxury events. We observed grand budgets poured into repetitive formulas that lacked warmth, intimacy, and architectural reverence.
               </p>
               <p className="text-base text-[#4a5a6a] font-light leading-relaxed">
@@ -66,7 +66,7 @@ export default function AboutPage() {
                 <span className="text-xs uppercase tracking-[0.25em] font-sans text-[#b8975a] font-medium block mb-3">
                   Our Mission
                 </span>
-                <h3 className="text-2xl sm:text-3xl font-serif font-medium text-[#1d3347] mb-4">
+                <h3 className="text-2xl sm:text-3xl font-sans font-medium text-[#1d3347] mb-4">
                   {aboutData.mission.headline}
                 </h3>
                 <p className="text-sm sm:text-base text-[#4a5a6a] font-light leading-relaxed">
@@ -80,7 +80,7 @@ export default function AboutPage() {
                 <span className="text-xs uppercase tracking-[0.25em] font-sans text-[#b8975a] font-medium block mb-3">
                   Our Vision
                 </span>
-                <h3 className="text-2xl sm:text-3xl font-serif font-medium text-[#1d3347] mb-4">
+                <h3 className="text-2xl sm:text-3xl font-sans font-medium text-[#1d3347] mb-4">
                   {aboutData.vision.headline}
                 </h3>
                 <p className="text-sm sm:text-base text-[#4a5a6a] font-light leading-relaxed">
@@ -100,17 +100,17 @@ export default function AboutPage() {
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-serif font-normal text-[#1d3347] mt-3">
               The Tenets of Our Atelier
             </h2>
-            <p className="text-sm sm:text-base text-[#536474] font-light mt-4">
+            <p className="font-serif text-sm sm:text-base text-[#536474] font-light mt-4">
               The unchanging convictions that guide every decision, from initial concept to the farewell toast.
             </p>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
             {aboutData.values.map((v) => (<div key={v.id} className="bg-[#ffffff] border border-[#e8dfd0] p-8 rounded-[2px] hover:border-[#b8975a] hover:shadow-md transition-all duration-300">
-                <span className="text-3xl font-serif font-light text-[#b8975a] block mb-4">
+                <span className="text-3xl font-sans font-light text-[#b8975a] block mb-4">
                   {v.number}
                 </span>
-                <h3 className="text-xl font-serif font-medium text-[#1d3347] mb-2">
+                <h3 className="text-xl font-sans font-medium text-[#1d3347] mb-2">
                   {v.title}
                 </h3>
                 <p className="text-xs uppercase tracking-[0.15em] text-[#b8975a] font-sans mb-4">
@@ -132,7 +132,7 @@ export default function AboutPage() {
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-serif font-normal text-[#1d3347] mt-3">
               How We Work
             </h2>
-            <p className="text-sm sm:text-base text-[#536474] font-light mt-4">
+            <p className="font-serif text-sm sm:text-base text-[#536474] font-light mt-4">
               A disciplined four-phase approach bridging visionary creative direction and flawless precision.
             </p>
           </div>
@@ -140,10 +140,10 @@ export default function AboutPage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
             {aboutData.howWeWork.map((step) => (<div key={step.step} className="bg-[#ffffff] border border-[#e8dfd0] p-8 rounded-[2px] flex flex-col justify-between">
                 <div>
-                  <div className="w-10 h-10 rounded-full bg-[#1d3347] text-[#cca96a] flex items-center justify-center font-serif text-lg font-medium mb-6">
+                  <div className="w-10 h-10 rounded-full bg-[#1d3347] text-[#cca96a] flex items-center justify-center font-sans text-lg font-medium mb-6">
                     {step.step}
                   </div>
-                  <h3 className="text-xl font-serif font-medium text-[#1d3347] mb-2">
+                  <h3 className="text-xl font-sans font-medium text-[#1d3347] mb-2">
                     {step.title}
                   </h3>
                   <p className="text-xs uppercase tracking-[0.15em] text-[#b8975a] font-sans mb-4">
@@ -166,7 +166,7 @@ export default function AboutPage() {
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-serif font-normal text-[#1d3347] mt-3">
               Leadership & Curators
             </h2>
-            <p className="text-sm sm:text-base text-[#536474] font-light mt-4">
+            <p className="font-serif text-sm sm:text-base text-[#536474] font-light mt-4">
               Seasoned pioneers in spatial architecture, international diplomacy, gastronomy, and white-glove hospitality.
             </p>
           </div>
@@ -179,7 +179,7 @@ export default function AboutPage() {
                 </div>
                 <div className="p-6 flex-1 flex flex-col justify-between">
                   <div>
-                    <h3 className="text-xl font-serif font-medium text-[#1d3347] mb-1">
+                    <h3 className="text-xl font-sans font-medium text-[#1d3347] mb-1">
                       {person.name}
                     </h3>
                     <p className="text-xs uppercase tracking-[0.15em] text-[#b8975a] font-sans font-medium mb-3">
@@ -204,7 +204,7 @@ export default function AboutPage() {
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-serif font-normal text-[#f7f3ec] mb-6">
             Experience the Art of Immersive Hospitality
           </h2>
-          <p className="text-base text-[#e8dfd0] font-light max-w-xl mx-auto mb-8 leading-relaxed">
+          <p className="font-serif text-base text-[#e8dfd0] font-light max-w-xl mx-auto mb-8 leading-relaxed">
             Our directors accept a strictly limited number of commissions each calendar year to ensure unwavering personal attention.
           </p>
           <Button href="/contact" variant="gold" size="lg" icon={<ArrowRight className="w-4 h-4"/>}>

@@ -82,12 +82,12 @@ export default async function WeddingDetailPage({ params }) {
             <span className="px-3 py-1 bg-[#b8975a] text-[#14202b] text-[10px] font-sans uppercase tracking-[0.2em] font-bold rounded-[2px]">
               Couture Celebration
             </span>
-            {destination && (<Link href={`/destinations/${destination.slug}`} className="px-3 py-1 bg-[#142433]/80 border border-[#b8975a]/50 text-[#cca96a] text-[10px] font-sans uppercase tracking-[0.2em] rounded-[2px] hover:bg-[#b8975a] hover:text-[#14202b] transition-colors">
+            {destination && (<Link href={`/holiday-destinations/${destination.slug}`} className="px-3 py-1 bg-[#142433]/80 border border-[#b8975a]/50 text-[#cca96a] text-[10px] font-sans uppercase tracking-[0.2em] rounded-[2px] hover:bg-[#b8975a] hover:text-[#14202b] transition-colors">
                 {destination.title}
               </Link>)}
           </div>
 
-          <h1 className="text-3xl sm:text-5xl md:text-6xl font-serif font-normal leading-[1.1] tracking-tight text-[#f7f3ec] mb-6 drop-shadow-sm">
+          <h1 className="text-3xl sm:text-5xl md:text-6xl font-sans font-normal leading-[1.1] tracking-tight text-[#f7f3ec] mb-6 drop-shadow-sm">
             {item.title}
           </h1>
 
@@ -114,7 +114,7 @@ export default async function WeddingDetailPage({ params }) {
 
               {/* Highlights */}
               <div className="pt-6">
-                <h3 className="text-lg font-serif font-medium text-[#1d3347] mb-4">
+                <h3 className="text-lg font-sans font-medium text-[#1d3347] mb-4">
                   Bespoke Celebration Highlights
                 </h3>
                 <ul className="space-y-3">
@@ -130,7 +130,7 @@ export default async function WeddingDetailPage({ params }) {
                   <p className="text-xs uppercase tracking-[0.2em] font-sans text-[#536474] mb-2">
                     Hosted In Destination
                   </p>
-                  <Link href={`/destinations/${destination.slug}`} className="inline-flex items-center gap-2 px-4 py-2 bg-[#ffffff] border border-[#b8975a]/50 text-xs font-sans uppercase tracking-[0.15em] text-[#1d3347] hover:border-[#b8975a] hover:bg-[#b8975a] hover:text-[#14202b] transition-all rounded-[2px]">
+                  <Link href={`/holiday-destinations/${destination.slug}`} className="inline-flex items-center gap-2 px-4 py-2 bg-[#ffffff] border border-[#b8975a]/50 text-xs font-sans uppercase tracking-[0.15em] text-[#1d3347] hover:border-[#b8975a] hover:bg-[#b8975a] hover:text-[#14202b] transition-all rounded-[2px]">
                     <MapPin className="w-3.5 h-3.5 text-[#b8975a]"/>
                     <span>Explore {destination.title}</span>
                   </Link>
@@ -147,7 +147,7 @@ export default async function WeddingDetailPage({ params }) {
                   <dt className="text-xs text-[#536474] uppercase tracking-wider font-sans">
                     Guest Quorum
                   </dt>
-                  <dd className="font-serif text-lg text-[#1d3347] font-medium flex items-center gap-1.5">
+                  <dd className="font-sans text-lg text-[#1d3347] font-medium flex items-center gap-1.5">
                     <Users className="w-4 h-4 text-[#b8975a]"/>
                     {item.guests}
                   </dd>
@@ -156,7 +156,7 @@ export default async function WeddingDetailPage({ params }) {
                   <dt className="text-xs text-[#536474] uppercase tracking-wider font-sans">
                     Duration
                   </dt>
-                  <dd className="font-serif text-lg text-[#1d3347] font-medium flex items-center gap-1.5">
+                  <dd className="font-sans text-lg text-[#1d3347] font-medium flex items-center gap-1.5">
                     <Clock className="w-4 h-4 text-[#b8975a]"/>
                     {item.duration}
                   </dd>
@@ -165,7 +165,7 @@ export default async function WeddingDetailPage({ params }) {
                   <dt className="text-xs text-[#536474] uppercase tracking-wider font-sans">
                     Location
                   </dt>
-                  <dd className="font-serif text-lg text-[#1d3347] font-medium flex items-center gap-1.5">
+                  <dd className="font-sans text-lg text-[#1d3347] font-medium flex items-center gap-1.5">
                     <MapPin className="w-4 h-4 text-[#b8975a]"/>
                     {item.location}
                   </dd>
@@ -174,7 +174,7 @@ export default async function WeddingDetailPage({ params }) {
                     <dt className="text-xs text-[#536474] uppercase tracking-wider font-sans">
                       {fact.label}
                     </dt>
-                    <dd className="font-serif text-lg text-[#1d3347] font-medium">
+                    <dd className="font-sans text-lg text-[#1d3347] font-medium">
                       {fact.value}
                     </dd>
                   </div>))}
@@ -186,7 +186,7 @@ export default async function WeddingDetailPage({ params }) {
           {item.gallery && item.gallery.length > 0 && (<div className="pt-16 mt-16 border-t border-[#e8dfd0]">
               <div className="text-center max-w-xl mx-auto mb-10">
                 <Eyebrow>Visual Symphony</Eyebrow>
-                <h3 className="text-2xl sm:text-3xl font-serif font-medium text-[#1d3347] mt-2">
+                <h3 className="text-2xl sm:text-3xl font-sans font-medium text-[#1d3347] mt-2">
                   Memories & Details
                 </h3>
               </div>
@@ -201,7 +201,7 @@ export default async function WeddingDetailPage({ params }) {
           {item.faqs && item.faqs.length > 0 && (<div className="pt-16 mt-16 border-t border-[#e8dfd0] max-w-3xl mx-auto">
               <div className="text-center mb-8">
                 <Eyebrow>Bridal Inquiries</Eyebrow>
-                <h3 className="text-2xl sm:text-3xl font-serif font-medium text-[#1d3347] mt-2">
+                <h3 className="text-2xl sm:text-3xl font-sans font-medium text-[#1d3347] mt-2">
                   Frequently Answered Questions
                 </h3>
               </div>

@@ -52,11 +52,11 @@ export function EventsFilterSection() {
                   </span>
                 </div>
 
-                <h2 className="text-xl sm:text-2xl font-serif font-medium text-[#1d3347] mb-3 group-hover:text-[#b8975a] transition-colors leading-snug">
+                <h2 className="text-xl sm:text-2xl font-sans font-medium text-[#1d3347] mb-3 group-hover:text-[#b8975a] transition-colors leading-snug">
                   {item.title}
                 </h2>
 
-                <p className="text-sm text-[#4a5a6a] font-light leading-relaxed mb-6">
+                <p className="font-sans text-sm text-[#4a5a6a] font-light leading-relaxed mb-6">
                   {item.blurb}
                 </p>
               </div>
@@ -72,7 +72,7 @@ export function EventsFilterSection() {
       </div>
 
       {filteredEvents.length === 0 && (<div className="text-center py-16 text-[#536474]">
-          <p className="font-serif text-xl italic mb-2">No celebrations found in this category.</p>
+          <p className="font-sans text-xl italic mb-2">No celebrations found in this category.</p>
           <p className="text-sm">Please select another category or contact our concierge.</p>
         </div>)}
     </div>);

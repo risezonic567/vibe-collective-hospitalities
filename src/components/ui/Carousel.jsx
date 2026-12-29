@@ -42,12 +42,12 @@ export function Carousel({ items, className = "" }) {
 
       {/* Main Quote Content */}
       <div className="min-h-[220px] md:min-h-[180px] flex flex-col items-center justify-center text-center transition-opacity duration-300" aria-live="polite">
-        <blockquote className="text-xl sm:text-2xl md:text-3xl font-serif font-normal italic text-[#14202b] leading-relaxed mb-8 max-w-3xl">
+        <blockquote className="text-xl sm:text-2xl md:text-3xl font-sans font-normal italic text-[#14202b] leading-relaxed mb-8 max-w-3xl">
           &ldquo;{current.quote}&rdquo;
         </blockquote>
 
         <div className="space-y-1">
-          <p className="text-base sm:text-lg font-medium text-[#1d3347] font-serif">
+          <p className="text-base sm:text-lg font-medium text-[#1d3347] font-sans">
             {current.author}
           </p>
           <p className="text-xs uppercase tracking-[0.2em] text-[#b8975a] font-sans">

@@ -8,7 +8,7 @@ export default function NotFound() {
         <Eyebrow light className="mb-4">
           Error 404 &middot; Page Not Found
         </Eyebrow>
-        <h1 className="text-4xl sm:text-6xl md:text-7xl font-serif font-normal text-[#f7f3ec] mb-6">
+        <h1 className="text-4xl sm:text-6xl md:text-7xl font-sans font-normal text-[#f7f3ec] mb-6">
           The Path Has <span className="italic text-[#cca96a]">Dissolved</span>
         </h1>
         <div className="w-16 h-[1px] bg-[#b8975a] mx-auto mb-6 opacity-70" aria-hidden="true"/>

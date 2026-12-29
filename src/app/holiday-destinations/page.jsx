@@ -28,13 +28,13 @@ export default function DestinationsIndexPage() {
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-serif font-normal text-[#1d3347] mt-3">
               Curated Destinations
             </h2>
-            <p className="text-sm sm:text-base text-[#536474] font-light mt-4">
+            <p className="font-serif text-sm sm:text-base text-[#536474] font-light mt-4">
               Each setting offers established local artisan networks, verified production riders, and discrete private buyouts.
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {destinations.map((dest) => (<Link key={dest.slug} href={`/destinations/${dest.slug}`} className="group bg-[#ffffff] border border-[#e8dfd0] rounded-[2px] overflow-hidden flex flex-col hover:border-[#b8975a] hover:shadow-lg transition-all duration-300">
+            {destinations.map((dest) => (<Link key={dest.slug} href={`/holiday-destinations/${dest.slug}`} className="group bg-[#ffffff] border border-[#e8dfd0] rounded-[2px] overflow-hidden flex flex-col hover:border-[#b8975a] hover:shadow-lg transition-all duration-300">
                 <div className="relative aspect-[16/10] overflow-hidden bg-[#e8dfd0]">
                   <Image src={dest.coverImage.src} alt={dest.coverImage.alt} fill sizes="(max-width: 768px) 100vw, 33vw" className="object-cover hover-zoom-img"/>
                   <div className="absolute top-3 left-3">
@@ -51,7 +51,7 @@ export default function DestinationsIndexPage() {
                       <span>{dest.region}</span>
                     </div>
 
-                    <h3 className="text-2xl font-serif font-medium text-[#1d3347] mb-2 group-hover:text-[#b8975a] transition-colors leading-snug">
+                    <h3 className="text-2xl font-sans font-medium text-[#1d3347] mb-2 group-hover:text-[#b8975a] transition-colors leading-snug">
                       {dest.title}
                     </h3>
 
@@ -83,7 +83,7 @@ export default function DestinationsIndexPage() {
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-serif font-normal text-[#f7f3ec] mb-6">
             Seeking an Unlisted Sanctuary?
           </h2>
-          <p className="text-base text-[#e8dfd0] font-light max-w-xl mx-auto mb-8 leading-relaxed">
+          <p className="font-serif text-base text-[#e8dfd0] font-light max-w-xl mx-auto mb-8 leading-relaxed">
             Beyond our established destinations, our directors coordinate confidential scouting for unlisted private estates, private islands, and ancestral manors globally.
           </p>
           <Button href="/contact?type=Hospitality&ref=private-scouting" variant="gold" size="lg" icon={<ArrowRight className="w-4 h-4"/>}>
