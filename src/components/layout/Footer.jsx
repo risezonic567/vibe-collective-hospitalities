@@ -109,7 +109,7 @@ export function Footer() {
 
           {" "}  <Link href="/privacy-policy" className="text-[#cca96a] hover:text-[#f7f3ec] font-bold underline-offset-4 hover:underline transition-colors">
             Privacy Policy          </Link> &middot; <Link href="/terms-condition" className="text-[#cca96a] hover:text-[#f7f3ec] underline-offset-4 font-bold hover:underline transition-colors">
-            Term & Conditions
+            Terms & Conditions
           </Link>&middot; <Link href="/sitemap" className="text-[#cca96a] hover:text-[#f7f3ec] font-bold underline-offset-4 hover:underline transition-colors">
             Site Map
           </Link>

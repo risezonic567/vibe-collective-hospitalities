@@ -28,7 +28,7 @@ export default function Faq({
       <Container size="narrow">
         <div className="text-center max-w-2xl mx-auto mb-14">
           <Eyebrow>{eyebrow}</Eyebrow>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-serif font-semibold text-[#1d3347] mt-3">{title}</h2>
+          <h2 className="mt-3 font-sans text-3xl font-semibold text-[#1d3347] sm:text-4xl md:text-5xl">{title}</h2>
           <p className="font-serif text-sm sm:text-base text-[#536474] font-light mt-4">{description}</p>
         </div>
         <Accordion items={list} />

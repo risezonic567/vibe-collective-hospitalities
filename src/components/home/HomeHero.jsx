@@ -22,15 +22,16 @@ export default function HomeHero() {
       <video autoPlay muted loop playsInline preload="metadata" className="absolute inset-0 h-full w-full object-cover brightness-[0.65]">
         <source src="/videos/Home%20Page%20Video.mp4" type="video/mp4" />
       </video>
+      {/* <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,rgba(20,32,43,0.78)_0%,rgba(20,32,43,0.52)_52%,rgba(20,32,43,0.12)_100%)]" /> */}
 
-      <div className="relative mx-auto max-w-[1188px] px-6 pb-[60px] pt-[120px]">
+      <div className="relative mx-auto max-w-[1188px] px-5 pb-[60px] pt-[120px] sm:px-6">
         <p className="text-xs tracking-[3px]">HOLIDAYS · HOTELS · WEDDINGS</p>
-        <h1 className="font-sans mb-7 mt-[18px] max-w-[680px] text-5xl leading-[1.05] md:text-[68px]">
+        <h1 className="mb-7 mt-[18px] max-w-[680px] text-[clamp(2.5rem,9vw,4.25rem)] font-sans font-semibold leading-[1.05]">
           Where every journey becomes a memory.
         </h1>
         <a href="/holidays" className={`${button} inline-block`}>Explore holiday packages →</a>
 
-        <form onSubmit={openDestination} className="mt-20 flex flex-wrap items-end gap-3.5 bg-[#f8f3ec] p-5 text-[#1e3246]">
+        <form onSubmit={openDestination} className="mt-12 flex flex-wrap items-end gap-3.5 bg-[#f8f3ec] p-4 text-[#1e3246] sm:mt-20 sm:p-5">
           <label className={field}>
             Destination
             <select name="destination" className={input}>

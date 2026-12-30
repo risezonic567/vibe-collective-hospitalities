@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { sans, serif, button } from "@/components/home/shared";
 
 const steps = [
@@ -76,7 +77,7 @@ export default function BookingSteps() {
           </li>
         ))}
       </ol>
-      <button type="button" onClick={play} className={`${button} mt-8`}>Play again</button>
+      <Link href="/packages" className={`${button} mt-8`}>Explore packages</Link>
     </section>
   );
 }

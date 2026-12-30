@@ -27,7 +27,7 @@ export default function HomePackages() {
           {shown.map((p) => (
             <Card key={p.title} title={p.title} image={p.image} href={`/holiday-destinations/${p.citySlug}`} action="View details" height="h-60">
               {p.nights} Nights · Stay + meals + sightseeing<br />
-              <b>From ₹[PRICE] per person</b>
+              <b>{p.price !== "" && p.price != null ? `From ₹${p.price} per person` : "Price on request"}</b>
             </Card>
           ))}
         </div>
