@@ -43,7 +43,9 @@ export default async function HotelPage({ params }) {
           <aside className="bg-[#fffdf9] p-6 text-center">
             <p className={`${sans.className} mb-4 text-2xl`}>{hotel.price || "Price on request"}</p>
             <Link href="/contact" className={button}>Enquire now</Link>
+            {/* <Link href="/contact" className={`${button} py-5`}>Enquire now</Link> */}
           </aside>
+          
         </div>
       </div>
     </>

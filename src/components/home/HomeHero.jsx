@@ -26,8 +26,8 @@ export default function HomeHero() {
 
       <div className="relative mx-auto max-w-[1188px] px-5 pb-[60px] pt-[120px] sm:px-6">
         <p className="text-xs tracking-[3px]">HOLIDAYS · HOTELS · WEDDINGS</p>
-        <h1 className="mb-7 mt-[18px] max-w-[680px] text-[clamp(2.5rem,9vw,4.25rem)] font-sans font-semibold leading-[1.05]">
-          Where every journey becomes a memory.
+        <h1 className="mb-7 mt-[18px] max-w-[680px] text-[clamp(2rem,9vw,4.25rem)] font-sans font-semibold leading-[1.05]">
+          Where Every Journey Becomes A Memory
         </h1>
         <a href="/holidays" className={`${button} inline-block`}>Explore holiday packages →</a>
 

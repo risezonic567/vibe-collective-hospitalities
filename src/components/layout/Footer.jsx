@@ -10,7 +10,6 @@ export function Footer() {
   return (<footer className="bg-[#1d3347] text-[#f7f3ec] border-t border-[#b8975a]/25 pt-20 pb-12">
     <Container>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-10 pb-16">
-        {/* Brand Column */}
         <div className="space-y-4">
           <Link href="/" className="inline-flex select-none" aria-label="Vibe Collective Hospitality - Home">
             <Image
