@@ -42,7 +42,7 @@ export function Footer() {
           </ul>
         </div>
 
-       
+
         <div className="space-y-4">
           <h4 className="text-xs font-medium tracking-[0.25em] uppercase text-[#b8975a] font-sans">
             Concierge Desk
@@ -103,15 +103,15 @@ export function Footer() {
 
       <div className="gold-divider mb-8" aria-hidden="true" />
 
-      <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-[#e8dfd0]/70 font-light">
+      <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-md text-[#e8dfd0]/70 font-light">
         <p>© {currentYear} Vibe Collective Hospitality. All rights reserved.</p>
         <p className="text-[12px] tracking-widest uppercase text-[#b8975a]/80">
-          <Link href="/holiday-destinations" className="text-[#cca96a] hover:text-[#f7f3ec] underline-offset-4 hover:underline transition-colors">
-            Destinations Portfolio
-          </Link>
-          {" "}&middot;  <Link href="/privacy-policy" className="text-[#cca96a] hover:text-[#f7f3ec] underline-offset-4 hover:underline transition-colors">
-            Privacy Policy          </Link> &middot; <Link href="/terms-condition" className="text-[#cca96a] hover:text-[#f7f3ec] underline-offset-4 hover:underline transition-colors">
+
+          {" "}  <Link href="/privacy-policy" className="text-[#cca96a] hover:text-[#f7f3ec] font-bold underline-offset-4 hover:underline transition-colors">
+            Privacy Policy          </Link> &middot; <Link href="/terms-condition" className="text-[#cca96a] hover:text-[#f7f3ec] underline-offset-4 font-bold hover:underline transition-colors">
             Term & Conditions
+          </Link>&middot; <Link href="/sitemap" className="text-[#cca96a] hover:text-[#f7f3ec] font-bold underline-offset-4 hover:underline transition-colors">
+            Site Map
           </Link>
         </p>
       </div>
