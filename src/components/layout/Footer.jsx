@@ -15,7 +15,7 @@ export function Footer() {
           <Link href="/" className="inline-flex select-none" aria-label="Vibe Collective Hospitality - Home">
             <Image
               src="/logo/vibe-collective-footer-logo.png"
-              alt=""
+              alt="vibe-collective-footer-logo"
               width={1150}
               height={860}
               className="h-[103px] w-[138px] object-contain transition-opacity hover:opacity-85"
@@ -28,7 +28,6 @@ export function Footer() {
             Composing bespoke celebrations, palatial weddings, and private estate hospitality across India and world-renowned destinations.
           </p>
         </div>
-
 
         <div className="space-y-4">
           <h4 className="text-xs font-medium tracking-[0.25em] uppercase text-[#b8975a] font-sans">
@@ -43,7 +42,7 @@ export function Footer() {
           </ul>
         </div>
 
-        {/* Contact Details Column */}
+       
         <div className="space-y-4">
           <h4 className="text-xs font-medium tracking-[0.25em] uppercase text-[#b8975a] font-sans">
             Concierge Desk
@@ -75,7 +74,6 @@ export function Footer() {
           </p>
         </div>
 
-        {/* Socials & Privileges Column */}
         <div className="space-y-4">
           <h4 className="text-xs font-medium tracking-[0.25em] uppercase text-[#b8975a] font-sans">
             Connect With Us
@@ -103,10 +101,8 @@ export function Footer() {
         </div>
       </div>
 
-      {/* Thin Gold Divider */}
       <div className="gold-divider mb-8" aria-hidden="true" />
 
-      {/* Copyright & Disclaimer */}
       <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-[#e8dfd0]/70 font-light">
         <p>© {currentYear} Vibe Collective Hospitality. All rights reserved.</p>
         <p className="text-[12px] tracking-widest uppercase text-[#b8975a]/80">
