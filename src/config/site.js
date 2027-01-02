@@ -5,7 +5,7 @@ export const site = {
     url: "https://vibecollectivehospitality.com",
     phone: "+91 92667 30494",
     whatsapp: "919266730494",
-    email: "info.vicoh@gmail.com",
+    email: "Info@vibecollectivehospitality.com",
     address: [
        "RZ11/D, Upper Ground Floor Opp. Palam Metro Station Gate No 3, Palam Dwarka Road, Delhi, 110045"
     ],

@@ -45,7 +45,7 @@ export default async function HotelPage({ params }) {
             <Link href="/contact" className={button}>Enquire now</Link>
             {/* <Link href="/contact" className={`${button} py-5`}>Enquire now</Link> */}
           </aside>
-          
+
         </div>
       </div>
     </>

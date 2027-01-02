@@ -58,8 +58,8 @@ export async function POST(req) {
         const smtpPort = process.env.SMTP_PORT ? parseInt(process.env.SMTP_PORT, 10) : 587;
         const smtpUser = process.env.SMTP_USER;
         const smtpPass = process.env.SMTP_PASS;
-        const mailFrom = process.env.MAIL_FROM || "info.vicoh@gmail.com";
-        const mailTo = process.env.MAIL_TO || "info.vicoh@gmail.com";
+        const mailFrom = process.env.MAIL_FROM || "Info@vibecollectivehospitality.com";
+        const mailTo = process.env.MAIL_TO || "Info@vibecollectivehospitality.com";
         if (smtpHost && smtpUser && smtpPass) {
             try {
                 const transporter = nodemailer.createTransport({

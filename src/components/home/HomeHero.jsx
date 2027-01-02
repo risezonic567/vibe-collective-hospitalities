@@ -3,7 +3,6 @@
 import { useRouter } from "next/navigation";
 import { holidays } from "@/data/travelData";
 
-
 const destinations = holidays.map((h) => h.city);
 const field = "flex min-w-[180px] flex-1 flex-col gap-1.5 text-xs";
 const input = "h-11 w-full border border-[#cfc3ad] bg-white px-2.5 text-sm";

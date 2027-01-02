@@ -1,5 +1,5 @@
 export const company = "Vibe Collective Hospitality";
-export const email = "info.vicoh@gmail.com";
+export const email = "Info@vibecollectivehospitality.com";
 export const address = "RZ11/D, Upper Ground Floor Opp. Palam Metro Station Gate No 3, Palam Dwarka Road, Delhi, 110045";
 export const city = "[city for jurisdiction]";
 export const updated = "29 December 2026";
